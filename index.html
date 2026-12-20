@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>جعبهٔ موسیقی یاسی برای نیایش</title>
+  <meta name="description" content="یک جعبهٔ موسیقی کوچک و آرام با عکس نیایش؛ برای شب‌های آرام.">
+  <meta name="theme-color" content="#150a2e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23241345'/%3E%3Cpath d='M32 50s-16-9.3-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 29c0 11.7-16 21-16 21z' fill='%23e7c6ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="sky" aria-hidden="true">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+    <span class="orb o4"></span>
+  </div>
+
+  <div id="app">
+    <header class="head">
+      <div class="script">For Niayesh</div>
+      <h1>جعبهٔ موسیقیِ یاسی</h1>
+      <p class="sub">یه ذره آرامش، تقدیم به تو ♡</p>
+    </header>
+
+    <main class="stage">
+      <div class="halo" id="halo" aria-hidden="true"></div>
+      <div class="floor-shadow" aria-hidden="true"></div>
+
+      <div class="musicbox" id="box" role="button" tabindex="0" aria-expanded="false" aria-label="جعبهٔ موسیقی؛ برای باز و بسته کردن بزن">
+        <!-- base -->
+        <div class="face front">
+          <div class="plaque"><span>برای نیایش</span><i>♡</i></div>
+          <div class="clasp" aria-hidden="true"></div>
+        </div>
+        <div class="face back"></div>
+        <div class="face left"></div>
+        <div class="face right"></div>
+        <div class="face bottom"></div>
+        <div class="face tray">
+          <div class="rim"></div>
+        </div>
+
+        <!-- carousel medallion inside -->
+        <div class="carousel-anchor">
+          <div class="pedestal" aria-hidden="true"></div>
+          <div class="spin" id="spin">
+            <div class="rise" id="rise">
+              <div class="medal m-front" id="medal" role="button" tabindex="0" aria-label="عکس نیایش؛ برای عوض شدن بزن">
+                <div class="frame">
+                  <img id="medalImg" src="assets/photos/niayesh-1.jpg" alt="نیایش">
+                  <span class="glass" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="medal m-back" aria-hidden="true">
+                <div class="frame">
+                  <img src="assets/photos/forever.jpg" alt="">
+                  <span class="glass"></span>
+                </div>
+              </div>
+              <div class="stem" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- hinged lid -->
+        <div class="hinge">
+          <div class="lid" id="lid">
+            <div class="lid-outer">
+              <div class="inlay"></div>
+              <span class="corner c1" aria-hidden="true">✦</span>
+              <span class="corner c2" aria-hidden="true">✦</span>
+              <span class="corner c3" aria-hidden="true">✦</span>
+              <span class="corner c4" aria-hidden="true">✦</span>
+              <svg class="lid-heart" viewBox="0 0 64 58" aria-hidden="true">
+                <path d="M32 53C13 39 5 30 5 19.5 5 11.4 11.4 5 19.5 5c4.9 0 9.3 2.3 12.5 6 3.2-3.7 7.6-6 12.5-6C52.6 5 59 11.4 59 19.5 59 30 51 39 32 53z" fill="none" stroke="url(#gh)" stroke-width="2.4"/>
+                <path d="M32 47.5C17.5 36.6 11 29.3 11 20.6 11 14.7 15.7 10 21.6 10c4.3 0 8.2 2.5 10.4 6.2C34.2 12.5 38.1 10 42.4 10 48.3 10 53 14.7 53 20.6c0 8.7-6.5 16-21 26.9z" fill="rgba(243,205,139,.10)"/>
+                <defs>
+                  <linearGradient id="gh" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fbe7c0"/><stop offset=".5" stop-color="#e2b56b"/><stop offset="1" stop-color="#f8dfae"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="lid-mono">N <i>♡</i> Y</div>
+            </div>
+            <div class="lid-inner">
+              <div class="lid-rot">
+                <div class="lid-msg">با عشق، یاسین</div>
+                <div class="lid-note">♡</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- winding key -->
+        <div class="key-anchor" aria-hidden="true">
+          <svg class="key" id="key" viewBox="0 0 74 44">
+            <defs>
+              <linearGradient id="kg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fbe7c0"/><stop offset=".45" stop-color="#dcae63"/><stop offset="1" stop-color="#9a6c2c"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="19" width="26" height="6" rx="3" fill="url(#kg)"/>
+            <path d="M30 22c6-16 22-18 26-8 3 7-3 12-9 9 7 3 13 12 7 17-8 7-20-2-24-18z" fill="url(#kg)"/>
+            <path d="M33 22c7-11 18-13 21-6" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="30" cy="22" r="5" fill="#e8c07a" stroke="#8a5e22" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <section class="controls">
+      <button id="openBtn" class="open-btn" type="button" aria-expanded="false">
+        <span id="openBtnTxt">بازش کن</span><i aria-hidden="true">♡</i>
+      </button>
+      <div class="dots" id="dots" aria-label="عکس‌های نیایش"></div>
+      <p class="hint" id="hint">روی جعبه بزن تا باز شه ♡</p>
+    </section>
+
+    <footer class="foot">
+      <a href="https://niyaya-collab.github.io/letter-for-niayesh/" target="_blank" rel="noopener">یه نامهٔ کوچیک هم برات هست — اینجا بازش کن ♡</a>
+    </footer>
+  </div>
+
+  <audio id="music" src="assets/music/music-box.mp3" loop preload="auto"></audio>
+  <script src="assets/js/musicbox.js"></script>
+</body>
+</html>
